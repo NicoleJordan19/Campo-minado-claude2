@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campo Minado</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="window" id="app">
+    <header class="titlebar">
+      <span class="titlebar__title"><span aria-hidden="true">💣</span> Campo Minado</span>
+      <span class="titlebar__buttons" aria-hidden="true">
+        <span class="tbtn">_</span><span class="tbtn">□</span><span class="tbtn">✕</span>
+      </span>
+    </header>
+
+    <nav class="menubar" aria-label="Menu do jogo">
+      <div class="menu">
+        <button type="button" class="menu__toggle" id="menu-toggle" aria-haspopup="true" aria-expanded="false">Jogo</button>
+        <ul class="menu__list" id="menu-list" hidden>
+          <li><button type="button" data-action="new">Novo jogo <kbd>F2</kbd></button></li>
+          <li class="menu__sep" role="separator"></li>
+          <li><button type="button" data-level="beginner">Iniciante</button></li>
+          <li><button type="button" data-level="intermediate">Intermediário</button></li>
+          <li><button type="button" data-level="expert">Avançado</button></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="game">
+      <div class="game__scroll">
+        <div class="panel panel--raised">
+          <div class="header panel--sunken">
+            <div class="led" id="mine-counter" role="img" aria-label="Minas restantes"></div>
+            <button type="button" class="face" id="face" aria-label="Novo jogo">🙂</button>
+            <div class="led" id="timer" role="img" aria-label="Tempo em segundos"></div>
+          </div>
+          <div class="board panel--sunken" id="board" role="grid" aria-label="Campo minado"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <p class="hint">Clique esquerdo: abrir · Clique direito (ou segurar no celular): bandeira · Clique num número: abrir vizinhos</p>
+
+  <!-- Ordem importa: cada arquivo depende do anterior -->
+  <script src="js/board.js"></script>
+  <script src="js/led.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+/* ===== Variáveis (paleta Windows 95/98) ===== */
+:root {
+  --desktop: #008080;
+  --face: #c0c0c0;
+  --light: #ffffff;
+  --shadow: #808080;
+  --dark: #404040;
+  --title-a: #000080;
+  --title-b: #1084d0;
+  --cell: 24px;
+  --cols: 9;
+  --font: Tahoma, "MS Sans Serif", Geneva, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--desktop);
+  font-family: var(--font);
+  font-size: 14px;
+  color: #000;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ===== Bordas 3D reutilizáveis ===== */
+.panel--raised, .window {
+  border: 2px solid;
+  border-color: var(--light) var(--dark) var(--dark) var(--light);
+  box-shadow: inset -1px -1px 0 var(--shadow), inset 1px 1px 0 #dfdfdf;
+}
+.panel--sunken {
+  border: 3px solid;
+  border-color: var(--shadow) var(--light) var(--light) var(--shadow);
+}
+
+/* ===== Janela ===== */
+.window {
+  background: var(--face);
+  padding: 3px;
+  max-width: 100%;
+}
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 4px;
+  color: #fff;
+  font-weight: bold;
+  background: linear-gradient(90deg, var(--title-a), var(--title-b));
+}
+.titlebar__buttons { display: flex; gap: 2px; }
+.tbtn {
+  width: 18px; height: 16px;
+  display: grid; place-items: center;
+  background: var(--face); color: #000;
+  font-size: 11px; line-height: 1;
+  border: 2px solid;
+  border-color: var(--light) var(--dark) var(--dark) var(--light);
+}
+
+/* ===== Menu ===== */
+.menubar { padding: 2px 0; }
+.menu { position: relative; display: inline-block; }
+.menu button {
+  font: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 2px 8px;
+  cursor: default;
+  text-align: left;
+  width: 100%;
+}
+.menu__toggle { width: auto !important; }
+.menu__toggle[aria-expanded="true"],
+.menu button:hover,
+.menu button:focus-visible {
+  background: var(--title-a);
+  color: #fff;
+  outline: none;
+}
+.menu__list {
+  position: absolute;
+  top: 100%; left: 0;
+  z-index: 10;
+  min-width: 190px;
+  margin: 0; padding: 2px;
+  list-style: none;
+  background: var(--face);
+  border: 2px solid;
+  border-color: var(--light) var(--dark) var(--dark) var(--light);
+}
+.menu__list[hidden] { display: none; }
+.menu__list button { padding: 3px 8px 3px 22px; display: flex; justify-content: space-between; gap: 16px; }
+.menu__list button.is-current::before { content: "✓"; position: absolute; left: 6px; }
+.menu__list li { position: relative; }
+.menu__sep { height: 0; margin: 3px 1px; border-top: 1px solid var(--shadow); border-bottom: 1px solid var(--light); }
+kbd { font: inherit; }
+
+/* ===== Área do jogo ===== */
+.game { padding: 6px 4px 4px; }
+.game__scroll { overflow: auto; max-width: calc(100vw - 48px); }
+.panel { display: inline-block; padding: 6px; background: var(--face); }
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px;
+  margin-bottom: 6px;
+}
+
+/* ===== Carinha ===== */
+.face {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  font-size: 24px; line-height: 1;
+  background: var(--face);
+  border: 3px solid;
+  border-color: var(--light) var(--shadow) var(--shadow) var(--light);
+  cursor: pointer;
+  padding: 0;
+}
+.face:active { border-color: var(--shadow); border-width: 2px; }
+.face:focus-visible { outline: 1px dotted #000; outline-offset: -6px; }
+
+/* ===== Display de LED (7 segmentos) ===== */
+.led {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: #000;
+  border: 2px solid;
+  border-color: var(--shadow) var(--light) var(--light) var(--shadow);
+}
+.digit { position: relative; width: 13px; height: 23px; }
+.seg { position: absolute; background: #3a0000; }
+.seg.on { background: #ff0000; }
+.seg-a, .seg-g, .seg-d { width: 9px; height: 3px; left: 2px; }
+.seg-a { top: 0; } .seg-g { top: 10px; } .seg-d { top: 20px; }
+.seg-b, .seg-c, .seg-e, .seg-f { width: 3px; height: 7px; }
+.seg-f { top: 3px;  left: 0; }  .seg-b { top: 3px;  right: 0; }
+.seg-e { top: 13px; left: 0; }  .seg-c { top: 13px; right: 0; }
+
+/* ===== Tabuleiro ===== */
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--cell));
+  grid-auto-rows: var(--cell);
+  touch-action: manipulation;
+}
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  font-size: calc(var(--cell) * 0.7);
+  line-height: 1;
+  background: var(--face);
+  box-shadow: inset 2px 2px 0 var(--light), inset -2px -2px 0 var(--shadow);
+  cursor: default;
+}
+.cell:not(.revealed):not(.flagged):active { box-shadow: inset 1px 1px 0 var(--shadow); }
+.cell.revealed, .cell.mine, .cell.wrong {
+  box-shadow: inset 1px 1px 0 var(--shadow);
+}
+.cell.flagged::before { content: "🚩"; font-size: calc(var(--cell) * 0.6); }
+.cell.mine::before, .cell.wrong::before { content: "💣"; font-size: calc(var(--cell) * 0.6); }
+.cell.exploded { background: #ff0000; }
+.cell.wrong::after {
+  content: "✖"; position: absolute; color: #f00; font-size: calc(var(--cell) * 0.85);
+}
+
+.n1 { color: #0000ff; } .n2 { color: #008000; } .n3 { color: #ff0000; } .n4 { color: #000080; }
+.n5 { color: #800000; } .n6 { color: #008080; } .n7 { color: #000000; } .n8 { color: #808080; }
+
+.hint { margin: 0; color: #fff; font-size: 12px; text-align: center; max-width: 480px; }
